@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Eventos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 5px; border: 1px solid #ddd; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background: #0056b3; }
+        .github-btn { background: #333; }
+        .github-btn:hover { background: #222; }
+        .hidden { display: none; }
+        .message { padding: 10px; margin: 10px 0; border-radius: 5px; background: #d4edda; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1> Sistema de Eventos</h1>
+
+    <div id="auth-section">
+        <h2 id="form-title">Iniciar Sesión</h2>
+
+        <div id="login-form">
+            <input type="text" id="login-username" placeholder="Username" required>
+            <input type="password" id="login-password" placeholder="Contraseña" required>
+            <button onclick="login()">Iniciar Sesión</button>
+            <button onclick="loginWithGithub()" class="github-btn">🔗 Iniciar con GitHub</button>
+            <p>¿No tienes cuenta? <a href="#" onclick="showRegister()">Regístrate</a></p>
+        </div>
+
+        <div id="register-form" class="hidden">
+            <input type="text" id="reg-username" placeholder="Username" required>
+            <input type="email" id="reg-email" placeholder="Email" required>
+            <input type="password" id="reg-password" placeholder="Contraseña" required>
+            <button onclick="register()">Registrarse</button>
+            <p>¿Ya tienes cuenta? <a href="#" onclick="showLogin()">Inicia Sesión</a></p>
+        </div>
+    </div>
+
+    <div id="dashboard" class="hidden">
+        <h2>Bienvenido, <span id="username"></span></h2>
+        <button onclick="logout()">Cerrar Sesión</button>
+        <hr>
+        <h3>Eventos Disponibles</h3>
+        <div id="events-list"></div>
+    </div>
+
+    <!-- Agrega esto dentro de la lista de eventos -->
+    <div style="border:1px solid #ddd; padding:15px; margin:10px 0; border-radius:8px;">
+        <h4>${e.title}</h4>
+        <p>${e.description || 'Sin descripción'}</p>
+        <p><strong> Lugar:</strong> ${e.venue}</p>
+        <p><strong> Fecha:</strong> ${e.eventDate}</p>
+        <p><strong> Precio:</strong> $${e.pricePerTicket} | <strong>Capacidad:</strong> ${e.capacity}</p>
+        <button>Reservar Entradas</button>
+    </div>
+</div>
+
+<script>
+    let token = localStorage.getItem('token');
+
+    function showRegister() {
+        document.getElementById('login-form').classList.add('hidden');
+        document.getElementById('register-form').classList.remove('hidden');
+        document.getElementById('form-title').textContent = 'Registro';
+    }
+
+    function showLogin() {
+        document.getElementById('register-form').classList.add('hidden');
+        document.getElementById('login-form').classList.remove('hidden');
+        document.getElementById('form-title').textContent = 'Iniciar Sesión';
+    }
+
+    async function register() { /* ... tu código anterior */ }
+
+    async function login() { /* ... tu código anterior */ }
+
+    function loginWithGithub() {
+        window.location.href = "/oauth2/authorization/github";
+    }
+
+    async function loadEvents() { /* ... tu código anterior */ }
+
+    function logout() {
+        localStorage.removeItem('token');
+        location.reload();
+    }
+
+    // Auto cargar si hay token
+    window.onload = () => {
+        if (token) {
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            loadEvents();
+        }
+    };
+</script>
+</body>
+</html>
